@@ -1,14 +1,19 @@
 {
   "name": "client",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "Horton Cheng (Take-Some-Bytes)",
+    "email": "horton0712@gmail.com"
+  },
   "type": "module",
   "scripts": {
-    "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview",
+    "dev": "vite",
     "format": "biome format --write ./src",
-    "lint": "biome lint ./src"
+    "lint": "biome lint ./src",
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.9",
