@@ -4,7 +4,7 @@ export default class Viewport {
   private _canvas: HTMLCanvasElement;
   private _viewportDimensions: Vector2d;
 
-  public constructor(canvas: HTMLCanvasElement, viewportDimensions: Vector2d) {
+  constructor(canvas: HTMLCanvasElement, viewportDimensions: Vector2d) {
     this._canvas = canvas;
     this._viewportDimensions = viewportDimensions;
   }

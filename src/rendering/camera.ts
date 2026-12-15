@@ -5,7 +5,7 @@ import Viewport from "./viewport";
 export default class Camera {
   private _viewportDimensions: Vector2d;
 
-  public constructor() {
+  constructor() {
     this._viewportDimensions = new Vector2d(8, 5);
   }
 

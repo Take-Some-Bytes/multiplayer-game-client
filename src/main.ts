@@ -7,7 +7,7 @@ class Square implements IRenderable {
   private _position: Vector2d;
   private _dimensions: Vector2d;
 
-  public constructor(position: Vector2d, dimensions: Vector2d) {
+  constructor(position: Vector2d, dimensions: Vector2d) {
     this._position = position;
     this._dimensions = dimensions;
   }
