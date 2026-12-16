@@ -1,6 +1,6 @@
-import { InputBinding } from "../inputsystem";
-import { InvalidInputReadError, UnregisteredBindingError } from "../errors";
 import Vector2d from "../../math/vector2d";
+import { InvalidInputReadError, UnregisteredBindingError } from "../errors";
+import { InputBinding } from "../inputsystem";
 
 export enum Input4WayDirection {
   Up,
