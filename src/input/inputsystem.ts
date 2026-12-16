@@ -6,7 +6,7 @@ export interface InputState {
 
 export abstract class InputBinding {
   protected _name: string;
-  protected _inputSystem: InputSystem;
+  protected _inputSystem: InputSystem | null = null;
 
   constructor(name: string) {
     this._name = name;
@@ -26,31 +26,31 @@ export abstract class InputBinding {
 }
 
 export default class InputSystem {
-  private _keysPressed: Set<string>;
-  private _bindings: InputBinding[];
+  private _keysPressed: Set<string> = new Set();
+  private _bindings: InputBinding[] = [];
 
   constructor() {
-    _attachEventListeners();
+    this._attachEventListeners();
   }
 
   public registerInputBinding(binding: InputBinding) {
     binding.setInputSystem(this);
-    _bindings.push(binding);
+    this._bindings.push(binding);
   }
 
   public getInputState(): InputState {
     // I don't trust you and I'm going to make a copy of everything
     return {
-      keysPressed: new Set(this._keysPressed)
+      keysPressed: new Set(this._keysPressed),
     };
   }
 
   private _attachEventListeners() {
-    document.addEventListener("keydown", e => {
+    document.addEventListener("keydown", (e) => {
       this._keysPressed.add(e.key.toLowerCase());
     });
-    document.addEventListener("keyup", e => {
+    document.addEventListener("keyup", (e) => {
       this._keysPressed.delete(e.key.toLowerCase());
-    })
+    });
   }
 }
