@@ -27,15 +27,15 @@ class Square implements IRenderable {
   }
 }
 
-const camera = new Camera();
-const square = new Square(new Vector2d(0, 0), new Vector2d(1, 1));
-
 const canvas = document.getElementById("main-canvas");
 if (canvas == null || !(canvas instanceof HTMLCanvasElement)) {
   throw new TypeError("Could not find main canvas");
 }
 
+const camera = new Camera(canvas);
+const square = new Square(new Vector2d(0, 0), new Vector2d(1, 1));
+
 canvas.width = 800;
 canvas.height = 500;
 
-camera.renderSceneTo(canvas, [square]);
+camera.renderScene([square]);
