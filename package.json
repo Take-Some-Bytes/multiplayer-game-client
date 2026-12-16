@@ -11,9 +11,7 @@
   "scripts": {
     "build": "tsc && vite build",
     "dev": "vite",
-    "typecheck": "tsc --noEmit",
-    "format": "biome format --write ./src",
-    "lint": "biome lint ./src",
+    "check": "tsc --noEmit && biome check --write ./src",
     "preview": "vite preview"
   },
   "devDependencies": {
