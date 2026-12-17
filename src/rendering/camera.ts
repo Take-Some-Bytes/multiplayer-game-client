@@ -23,8 +23,6 @@ export default class Camera {
       rect.dimensions,
     );
 
-    console.debug(rect);
-
     this._renderingCtx.fillStyle = "black";
     // fill a rectangle centred on canvasPosition
     this._renderingCtx.fillRect(
@@ -33,13 +31,5 @@ export default class Camera {
       canvasDimensions.x,
       canvasDimensions.y,
     );
-
-    console.debug({
-      position: new Vector2d(
-        canvasPosition.x - canvasDimensions.x / 2,
-        canvasPosition.y - canvasDimensions.y / 2,
-      ),
-      dimensions: new Vector2d(canvasDimensions.x, canvasDimensions.y),
-    });
   }
 }
