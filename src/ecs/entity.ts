@@ -1,4 +1,5 @@
-import EcsWorld, { type Constructor, type EcsComponent } from "./world";
+import type EcsWorld from "./world";
+import type { Constructor, EcsComponent } from "./world";
 
 const INDEX_MASK = 0x0000ffffffffn;
 const VERSION_MASK = 0xffff00000000n;

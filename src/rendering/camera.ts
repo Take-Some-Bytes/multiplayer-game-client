@@ -35,10 +35,11 @@ export default class Camera {
     );
 
     console.debug({
-      position: new Vector2d(canvasPosition.x - canvasDimensions.x / 2,
-      canvasPosition.y - canvasDimensions.y / 2),
-      dimensions: new Vector2d(canvasDimensions.x,
-      canvasDimensions.y)
-    })
+      position: new Vector2d(
+        canvasPosition.x - canvasDimensions.x / 2,
+        canvasPosition.y - canvasDimensions.y / 2,
+      ),
+      dimensions: new Vector2d(canvasDimensions.x, canvasDimensions.y),
+    });
   }
 }
