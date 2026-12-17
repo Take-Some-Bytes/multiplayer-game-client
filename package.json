@@ -11,7 +11,7 @@
   "scripts": {
     "build": "tsc && vite build",
     "dev": "vite",
-    "check": "tsc --noEmit && biome check --write ./src",
+    "check": "biome check --write ./src && tsc --noEmit",
     "preview": "vite preview"
   },
   "devDependencies": {
