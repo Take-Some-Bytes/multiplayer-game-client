@@ -8,4 +8,8 @@ export default class Vector2d {
     this.x = x;
     this.y = y;
   }
+
+  public static zero(): Vector2d {
+    return new Vector2d();
+  }
 }
