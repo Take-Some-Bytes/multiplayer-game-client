@@ -1,5 +1,6 @@
 import type Entity from "../ecs/entity";
 import Vector2d from "../math/vector2d";
+import type Position2d from "../position2d";
 import type Rect from "./rect";
 import Viewport from "./viewport";
 
@@ -17,8 +18,8 @@ export default class Camera {
     this._renderingCtx = ctx;
   }
 
-  public renderRect(_: Entity, rect: Rect) {
-    const canvasPosition = this._viewport.worldToCanvasCoords(rect.position);
+  public renderRect(_: Entity, rect: Rect, position: Position2d) {
+    const canvasPosition = this._viewport.worldToCanvasCoords(position.value);
     const canvasDimensions = this._viewport.worldToCanvasDimensions(
       rect.dimensions,
     );

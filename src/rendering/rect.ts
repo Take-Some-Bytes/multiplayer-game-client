@@ -1,14 +1,19 @@
 import { EcsComponent } from "../ecs/world";
-import type Vector2d from "../math/vector2d";
+import Vector2d from "../math/vector2d";
 
 export default class Rect extends EcsComponent {
-  public position: Vector2d;
   public dimensions: Vector2d;
 
-  constructor(position: Vector2d, dimensions: Vector2d) {
+  constructor(dimensions: Vector2d);
+  constructor(width: number, height: number);
+  constructor(dimensionsOrWidth: Vector2d | number, height?: number) {
     super();
 
-    this.position = position;
-    this.dimensions = dimensions;
+    if (dimensionsOrWidth instanceof Vector2d)
+      this.dimensions = dimensionsOrWidth;
+    else if (typeof height === "number")
+      this.dimensions = new Vector2d(dimensionsOrWidth, height);
+    // shouldn't ever happen
+    else throw new TypeError();
   }
 }
