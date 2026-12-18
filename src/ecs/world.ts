@@ -58,15 +58,18 @@ export default class EcsWorld {
     entity: Entity,
     data: C,
   ) {
-    const componentEntity = this._constructorsToComponents.get(component);
-    if (!componentEntity)
-      throw new Error("Invalid component: constructor not registered");
+    this._getComponentSparseMap(component).insert(entity, data);
+  }
 
-    const componentSparseMap = this._components.get(componentEntity);
-    if (!componentSparseMap)
-      throw new Error("Invalid component: sparse map does not exist");
-
-    componentSparseMap.insert(entity, data);
+  public getComponent<C extends EcsComponent>(
+    component: Constructor<C>,
+    entity: Entity,
+  ): C {
+    try {
+      return this._getComponentSparseMap(component).get(entity);
+    } catch {
+      throw new Error(`Entity does not have component ${component.name}`);
+    }
   }
 
   public query<C extends EcsComponent>(

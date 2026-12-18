@@ -48,6 +48,10 @@ export default class Entity {
     return this;
   }
 
+  public get<C extends EcsComponent>(component: Constructor<C>): C {
+    return this._world.getComponent(component, this);
+  }
+
   /**
    * Get the index part of this entity.
    *
