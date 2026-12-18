@@ -27,7 +27,7 @@ export abstract class InputBinding {
 
 export default class InputSystem {
   private _keysPressed: Set<string> = new Set();
-  private _bindings: InputBinding[] = [];
+  private _bindings: Map<string, InputBinding> = new Map();
 
   constructor() {
     this._attachEventListeners();
@@ -35,7 +35,8 @@ export default class InputSystem {
 
   public registerInputBinding(binding: InputBinding) {
     binding.setInputSystem(this);
-    this._bindings.push(binding);
+
+    this._bindings.set(binding.name, binding);
   }
 
   public getInputState(): InputState {
@@ -43,6 +44,13 @@ export default class InputSystem {
     return {
       keysPressed: new Set(this._keysPressed),
     };
+  }
+
+  public getBinding(name: string) {
+    const bindingMaybe = this._bindings.get(name);
+    if (!bindingMaybe) throw new Error(`Input binding ${name} is not registered`)
+
+    return bindingMaybe;
   }
 
   private _attachEventListeners() {
