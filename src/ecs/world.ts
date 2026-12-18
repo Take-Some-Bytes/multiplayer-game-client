@@ -12,7 +12,7 @@ export default class EcsWorld {
   /**
    * The next entity to recycle
    */
-  private _next: Entity = Entity.createNullEntity(this);
+  private _next: Entity = this.NULL_ENTITY;
   /**
    * The number of available entities to recycle
    */
@@ -20,6 +20,10 @@ export default class EcsWorld {
   private _components: SparseMap<SparseMap<EcsComponentData>> = new SparseMap();
   private _constructorsToComponents: Map<Constructor<EcsComponent>, Entity> =
     new Map();
+
+  public get NULL_ENTITY(): Entity {
+    return Entity.createNullEntity(this);
+  }
 
   public entity(): Entity {
     if (this._available > 0) {
