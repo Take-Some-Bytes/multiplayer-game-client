@@ -48,7 +48,8 @@ export default class InputSystem {
 
   public getBinding(name: string) {
     const bindingMaybe = this._bindings.get(name);
-    if (!bindingMaybe) throw new Error(`Input binding ${name} is not registered`)
+    if (!bindingMaybe)
+      throw new Error(`Input binding ${name} is not registered`);
 
     return bindingMaybe;
   }
