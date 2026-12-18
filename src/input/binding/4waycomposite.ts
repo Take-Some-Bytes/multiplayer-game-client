@@ -18,8 +18,8 @@ export enum Input4WayDirection {
 export default class Input4WayCompositeBinding extends InputBinding {
   private _upKey: string = "w";
   private _downKey: string = "s";
-  private _rightKey: string = "a";
-  private _leftKey: string = "d";
+  private _rightKey: string = "d";
+  private _leftKey: string = "a";
 
   /**
    * Bind the specified direction to the specified key.

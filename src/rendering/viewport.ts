@@ -20,7 +20,9 @@ export default class Viewport {
         (worldCoords.x - this._position.x) *
           (this._canvas.width / this._dimensions.x),
       this._canvas.height / 2 +
-        (worldCoords.y - this._position.y) *
+        // the canvas treats down as positive, while the viewport treats up as
+        // positive, so must flip this
+        -(worldCoords.y - this._position.y) *
           (this._canvas.height / this._dimensions.y),
     );
   }
