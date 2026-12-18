@@ -23,6 +23,10 @@ export default class SparseMap<T> {
    */
   private _dense: [Entity, T][] = [];
 
+  public get size(): number {
+    return this._dense.length;
+  }
+
   /**
    * Check whether the specified entity is in this sparse map.
    */
@@ -36,14 +40,14 @@ export default class SparseMap<T> {
   /**
    * Get the element related to the specified entity from this sparse map.
    *
-   * Returns null if no such relation exists.
+   * Throws an error if the entity is not found in this sparse map.
    */
-  public get(entity: Entity): T | null {
+  public get(entity: Entity): T {
     if (
       entity.index() >= this._sparse.length ||
       this._sparse[entity.index()] === NULL_INDEX
     )
-      return null;
+      throw new Error("Entity is not in this sparse map");
 
     return this._dense[this._sparse[entity.index()]][1];
   }

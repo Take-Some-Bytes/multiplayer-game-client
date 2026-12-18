@@ -72,17 +72,41 @@ export default class EcsWorld {
   public query<C extends EcsComponent>(
     query: [Constructor<C>],
     callback: (entity: Entity, component: C) => void,
+  ): void;
+  public query<C1 extends EcsComponent, C2 extends EcsComponent>(
+    query: [Constructor<C1>, Constructor<C2>],
+    callback: (entity: Entity, component1: C1, component2: C2) => void,
+  ): void;
+  public query(
+    query: Constructor<EcsComponent>[],
+    callback: (entity: Entity, ...components: EcsComponent[]) => void,
   ) {
-    const componentEntity = this._constructorsToComponents.get(query[0]);
+    const componentSparseMaps = query.map(
+      this._getComponentSparseMap.bind(this),
+    );
+    const shortest = componentSparseMaps.entries().reduce((prev, curr) => {
+      return prev[1].size < curr[1].size ? prev : curr;
+    });
+
+    for (const [entity, component] of shortest[1].entries()) {
+      const components = componentSparseMaps.map(
+        (componentSparseMap, index) => {
+          if (index === shortest[0]) return component;
+          else return componentSparseMap.get(entity);
+        },
+      );
+
+      callback(entity, ...components);
+    }
+  }
+
+  private _getComponentSparseMap<C extends EcsComponent>(
+    component: Constructor<C>,
+  ): SparseMap<C> {
+    const componentEntity = this._constructorsToComponents.get(component);
     if (!componentEntity)
       throw new Error("Invalid component: constructor not registered");
 
-    const componentSparseMap = this._components.get(componentEntity);
-    if (!componentSparseMap)
-      throw new Error("Invalid component: sparse map does not exist");
-
-    for (const [entity, componentData] of componentSparseMap.entries()) {
-      callback(entity, componentData as C);
-    }
+    return this._components.get(componentEntity) as SparseMap<C>;
   }
 }
