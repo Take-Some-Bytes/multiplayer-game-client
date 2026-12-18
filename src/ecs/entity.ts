@@ -52,6 +52,10 @@ export default class Entity {
     return this._world.getComponent(component, this);
   }
 
+  public toString(): string {
+    return `Entity (index = ${this.index()}, version = ${this.version()})`;
+  }
+
   /**
    * Get the index part of this entity.
    *
