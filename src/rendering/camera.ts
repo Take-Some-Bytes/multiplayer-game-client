@@ -5,17 +5,22 @@ import type Rect from "./rect";
 import Viewport from "./viewport";
 
 export default class Camera {
+  private _canvas: HTMLCanvasElement;
   private _renderingCtx: CanvasRenderingContext2D;
   private _viewport: Viewport;
 
   constructor(canvas: HTMLCanvasElement) {
-    this._viewport = new Viewport(canvas, new Vector2d(8, 5));
-
     const ctx = canvas.getContext("2d");
     if (ctx === null)
       throw new TypeError("Could not get rendering context from canvas");
 
+    this._canvas = canvas;
     this._renderingCtx = ctx;
+    this._viewport = new Viewport(canvas, new Vector2d(8, 5));
+  }
+
+  public newRender() {
+    this._renderingCtx.clearRect(0, 0, this._canvas.width, this._canvas.height);
   }
 
   public renderRect(_: Entity, rect: Rect, position: Position2d) {
