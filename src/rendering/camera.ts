@@ -24,7 +24,7 @@ export default class Camera {
       rect.dimensions,
     );
 
-    this._renderingCtx.fillStyle = "black";
+    this._renderingCtx.fillStyle = rect.colour;
     // fill a rectangle centred on canvasPosition
     this._renderingCtx.fillRect(
       canvasPosition.x - canvasDimensions.x / 2,
